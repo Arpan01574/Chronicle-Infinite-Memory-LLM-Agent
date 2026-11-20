@@ -1,0 +1,26 @@
+[project]
+enable_telemetry = false
+allow_origins = ["http://127.0.0.1:PORT_NUMBER", "http://localhost:PORT_NUMBER"]
+
+[features]
+latex = false
+unsafe_allow_html = false
+edit_message = false
+
+[features.spontaneous_file_upload]
+enabled = true
+accept = ["text/plain","text/markdown","application/pdf"]
+max_files = 5
+max_size_mb = 5
+
+[UI]
+custom_build = "frontend"
+custom_meta_url = "http://127.0.0.1:PORT_NUMBER/"
+custom_meta_image_url = "/public/favicon.svg"
+name = "Chronicle"
+description = "Private document conversations"
+show_readme_as_default = false
+custom_css = "/public/custom.css"
+
+[meta]
+generated_by = "2.12.0"

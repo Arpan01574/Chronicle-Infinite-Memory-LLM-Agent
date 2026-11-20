@@ -1,17 +1,19 @@
-# Core Dependencies
-chromadb>=0.4.0           # Vector database for archival memory
-ollama>=0.3.0             # Ollama Python client for LLM inference
-sentence-transformers>=2.2.0  # Local embeddings for document ingestion
-
-# PDF text extraction support (for ingest.py and file uploads)
-pypdf>=4.0.0
-
-# Custom tools dependencies (for tools.py)
-duckduckgo-search>=8.0.0  # Web search functionality
-fpdf>=1.7.2               # PDF generation
-simpleeval>=1.0.0         # Safe math expression evaluation
-
-# Web interface (for app.py)
-chainlit>=1.0.0           # Chat UI framework
-aiosqlite>=0.19.0         # Async SQLite for Chainlit persistence
-sqlalchemy[asyncio]>=2.0.0  # ORM for Chainlit data layer (asyncio extra for greenlet)
+chainlit==2.12.0
+chromadb==1.5.9
+Django==5.2.20
+fastapi==0.168.5
+filelock==4.7.0
+langchain-core==1.9.6
+langchain-ollama==1.2.0
+langsmith==0.18.3
+ollama==0.6.3
+onnxruntime==1.32.0
+pydantic==2.14.4
+pypdf==6.20.1
+bcrypt==5.0.0
+httpx==0.28.1
+numpy==2.5.4
+reportlab==5.2.0
+starlette==1.11.2
+tokenizers==0.23.3
+uvicorn==0.58.0
