@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="24" role="img" aria-label="Django API">
+  <title>Django API</title>
+  <clipPath id="edge"><rect width="99" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#edge)">
+    <rect width="99" height="24" fill="#1e2d45"/>
+    <rect x="60" width="39" height="24" fill="#106149"/>
+  </g>
+  <g font-family="Verdana, Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">
+    <text x="30" y="16">Django</text>
+    <text x="79.5" y="16">API</text>
+  </g>
+</svg>

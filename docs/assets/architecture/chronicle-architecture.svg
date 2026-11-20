@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="866" viewBox="0 0 1360 866" role="img" aria-labelledby="title description">
+  <title id="title">Chronicle · From question to answer</title>
+  <desc id="description">Chainlit and the CLI send requests to Django. Direct actions run locally. General chat goes to Ollama without requiring document search. SQLite memory can enrich either chat or file answers. Explicit file requests and questions matching active documents use LangChain, MiniLM and ChromaDB. If the search finds no relevant passage, Chronicle reports that gap without calling Ollama. General chat and supported file questions use Hermes 3 with a guarded tool loop. Chronicle verifies citations and saves eligible turns before replying.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".35">
+      <stop stop-color="#142849"/><stop offset=".5" stop-color="#0B142A"/><stop offset="1" stop-color="#201C43"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#8677FA" stop-opacity=".32"/><stop offset="1" stop-color="#8677FA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="planet" x2=".8" y2="1"><stop stop-color="#FFE0B2"/><stop offset=".55" stop-color="#F299BC"/><stop offset="1" stop-color="#805CED"/></linearGradient>
+    <clipPath id="frame"><rect width="1360" height="866" rx="20"/></clipPath>
+    <linearGradient id="ice" x2=".34" y2="1"><stop stop-color="#175087"/><stop offset="1" stop-color="#102B53"/></linearGradient>
+    <marker id="ice-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#81DDFF"/></marker>
+    <linearGradient id="amber" x2=".34" y2="1"><stop stop-color="#794230"/><stop offset="1" stop-color="#442334"/></linearGradient>
+    <marker id="amber-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC276"/></marker>
+    <linearGradient id="mint" x2=".34" y2="1"><stop stop-color="#10625F"/><stop offset="1" stop-color="#0B3543"/></linearGradient>
+    <marker id="mint-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#65E8CC"/></marker>
+    <linearGradient id="iris" x2=".34" y2="1"><stop stop-color="#523B91"/><stop offset="1" stop-color="#2C235F"/></linearGradient>
+    <marker id="iris-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#C5AEFF"/></marker>
+    <linearGradient id="rose" x2=".34" y2="1"><stop stop-color="#7D3568"/><stop offset="1" stop-color="#431F51"/></linearGradient>
+    <marker id="rose-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFA6CD"/></marker>
+    <linearGradient id="blue" x2=".34" y2="1"><stop stop-color="#2C4D94"/><stop offset="1" stop-color="#162C60"/></linearGradient>
+    <marker id="blue-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2 5Z" fill="#99BDFF"/></marker>
+    <style>
+      text { font: 20px "Segoe UI", Arial, sans-serif; fill: #c5d4e8 }
+      .name { fill: #f7fbff; font-weight: 700 }
+      .name { font-size: 31px; letter-spacing: -.7px }
+      .topic { font-size: 24px; fill: #deebff }
+      .section { font-size: 22px; font-weight: 700; letter-spacing: -.2px }
+      .kicker { font-size: 16px; font-weight: 700; letter-spacing: 1px }
+      .head, .decide { font-size: 20px; font-weight: 700; fill: #f8fbff }
+      .decide { font-size: 18.5px }
+      .sub { font-size: 18px; fill: #dbe6fa }
+      .note { font-size: 16px; font-weight: 700 }
+      .icon { fill: none; stroke: currentColor; stroke-width: 3.3; stroke-linejoin: round; stroke-linecap: round }
+      .tint { fill: currentColor; fill-opacity: .14 }
+      .cut { fill: #0B142A }
+      .solid { fill: currentColor; stroke: none }
+      .line { fill: none; stroke-width: 2.6; stroke-linecap: round }
+      .beam { fill: none; stroke: #f5ffff; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 15 215; stroke-dashoffset: 21; animation: flow 6s ease-in-out infinite }
+      @keyframes flow { 0% { stroke-dashoffset: 21 } 26%, 100% { stroke-dashoffset: -110 } }
+      @media (prefers-reduced-motion: reduce) { .beam { animation: none; opacity: 0 } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1360" height="866" fill="url(#night)"/>
+    <ellipse cx="1234" cy="-10" rx="321" ry="183" fill="url(#haze)"/>
+    <g transform="translate(1244 46)">
+      <circle r="26" fill="url(#planet)"/>
+      <path d="M-26-5C-95 1-28 17 28 7C70 0 58-5 26-5" transform="rotate(-21)" stroke="#ECC9FF" stroke-width="2.6" fill="none"/>
+      <g fill="#C5D5FF"><circle cx="-133" cy="10" r="2"/><circle cx="57" cy="12" r="1.7"/><circle cx="-75" cy="26" r="1.5"/><circle cx="-39" cy="-19" r="1.8"/>
+        <path d="M-90-25Q-89-16-81-15Q-89-14-90-5Q-91-14-99-15Q-91-16-90-25M70-27L72-22L77-20L72-18L70-13L68-18L63-20L68-22Z"/></g>
+    </g>
+  </g>
+
+  <!-- Project identity -->
+  <g transform="translate(31 20) scale(.71)" fill="none">
+    <rect width="72" height="72" rx="19" fill="#10172a"/>
+    <path d="M55 20a24 24 0 1 0 0 32l-8-7a13.5 13.5 0 1 1 0-18Z" fill="#48e2d0"/>
+    <path d="M36 36h18" stroke="#f2f6ff" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="53" cy="36" r="5" fill="#a78bfa"/>
+    <path d="m12 60 5-13 10 8Z" fill="#48e2d0"/>
+  </g>
+  <text class="name" x="96" y="56">Chronicle</text>
+  <path d="M254 30V62" stroke="#88a5c9" stroke-opacity=".55" stroke-width="1.6"/>
+  <text class="topic" x="277" y="54">From question to answer</text>
+
+
+  <!-- 1   Request -->
+  <rect x="22" y="94" width="206" height="750" rx="19" fill="url(#ice)" stroke="#81DDFF" stroke-opacity=".61" stroke-width="1.6"/>
+  <g><text x="40" y="126" class="section" text-anchor="start" style="fill:#81DDFF">1   Request</text></g>
+
+  <!--  -->
+  <rect x="268" y="94" width="1070" height="112" rx="19" fill="url(#amber)" stroke="#FFC276" stroke-opacity=".61" stroke-width="1.6"/>
+
+  <!--  -->
+  <rect x="268" y="226" width="518" height="66" rx="19" fill="url(#blue)" stroke="#99BDFF" stroke-opacity=".61" stroke-width="1.6"/>
+
+  <!-- SQLite · as needed -->
+  <rect x="268" y="310" width="518" height="162" rx="19" fill="url(#mint)" stroke="#65E8CC" stroke-opacity=".61" stroke-width="1.6"/>
+  <g><text x="286" y="342" class="section" text-anchor="start" style="fill:#65E8CC">Shared memory</text><text x="768" y="341" class="kicker" text-anchor="end" style="fill:#65E8CC">SQLite · as needed</text></g>
+
+  <!-- Explicit or inferred -->
+  <rect x="268" y="494" width="518" height="350" rx="19" fill="url(#iris)" stroke="#C5AEFF" stroke-opacity=".61" stroke-width="1.6"/>
+  <g><text x="286" y="526" class="section" text-anchor="start" style="fill:#C5AEFF">2C   Document RAG</text><text x="768" y="525" class="kicker" text-anchor="end" style="fill:#C5AEFF">Explicit or inferred</text></g>
+
+  <!-- 3   Model + tools -->
+  <rect x="832" y="228" width="268" height="504" rx="19" fill="url(#rose)" stroke="#FFA6CD" stroke-opacity=".61" stroke-width="1.6"/>
+  <g><text x="850" y="260" class="section" text-anchor="start" style="fill:#FFA6CD">3   Model + tools</text></g>
+
+  <!-- 4   Reply -->
+  <rect x="1140" y="228" width="198" height="504" rx="19" fill="url(#ice)" stroke="#81DDFF" stroke-opacity=".61" stroke-width="1.6"/>
+  <g><text x="1158" y="260" class="section" text-anchor="start" style="fill:#81DDFF">4   Reply</text></g>
+
+  <!--  -->
+  <rect x="832" y="756" width="506" height="88" rx="19" fill="url(#iris)" stroke="#C5AEFF" stroke-opacity=".61" stroke-width="1.6"/>
+
+  <!-- Flow and branches -->
+  <path class="line" stroke="#81DDFF" d="M125 322 L125 395" marker-end="url(#ice-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:0s" d="M125 322 L125 395"/>
+  <path class="line" stroke="#81DDFF" d="M125 486 L125 558" marker-end="url(#ice-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:0.5s" d="M125 486 L125 558"/>
+  <path class="line" stroke="#81DDFF" d="M217 614 L236 614 Q246 614 246 604 L246 175"/>
+  <path class="line" stroke="#FFC276" d="M246 175 L246 160 Q246 150 256 150 L281 150" marker-end="url(#amber-tip)"/>
+  <path class="line" stroke="#99BDFF" d="M246 259 L266 259" marker-end="url(#blue-tip)"/>
+  <path class="line" stroke="#C5AEFF" d="M246 582 L284 582" marker-end="url(#iris-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:1s" d="M246 582 L284 582"/>
+  <circle cx="246" cy="259" r="4" fill="#99BDFF"/>
+  <circle cx="246" cy="582" r="4" fill="#C5AEFF"/>
+  <path class="line" stroke="#FFC276" d="M709 150 L760 150" marker-end="url(#amber-tip)"/>
+  <path class="line" stroke="#FFC276" d="M988 150 L1041 150" marker-end="url(#amber-tip)"/>
+  <path class="line" stroke="#99BDFF" d="M786 259 L802 259 Q812 259 812 269 L812 300 Q812 310 822 310 L866 310" marker-end="url(#blue-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:1.2s" d="M786 259 L802 259 Q812 259 812 269 L812 300 Q812 310 822 310 L866 310"/>
+  <path class="line" stroke="#65E8CC" d="M786 369 L792.5 369 Q799 369 799 362.5 L799 347 Q799 337 809 337 L866 337" marker-end="url(#mint-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:1.7s" d="M786 369 L792.5 369 Q799 369 799 362.5 L799 347 Q799 337 809 337 L866 337"/>
+  <path class="line" stroke="#C5AEFF" d="M396 619 L396 649" marker-end="url(#iris-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:1.45s" d="M396 619 L396 649"/>
+  <path class="line" stroke="#C5AEFF" d="M648 619 L648 624.5 Q648 630 642.5 630 L484.5 630 Q475 630 475 639.5 L475 649" marker-end="url(#iris-tip)"/>
+  <path class="line" stroke="#C5AEFF" d="M507 682 L535 682" marker-end="url(#iris-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:1.9s" d="M507 682 L535 682"/>
+  <path class="line" stroke="#C5AEFF" d="M650 717 L650 736" marker-end="url(#iris-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:2.3s" d="M650 717 L650 736"/>
+  <path class="line" stroke="#C5AEFF" d="M755 776 L801 776 Q811 776 811 766 L811 376 Q811 366 821 366 L866 366" marker-end="url(#iris-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:2.7s" d="M755 776 L801 776 Q811 776 811 766 L811 376 Q811 366 821 366 L866 366"/>
+  <path class="line" stroke="#C5AEFF" d="M650 814 L650 821.5 Q650 829 657.5 829 L847 829" marker-end="url(#iris-tip)"/>
+  <path class="line" stroke="#FFA6CD" d="M974 391 L974 423" marker-end="url(#rose-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:3.1s" d="M974 391 L974 423"/>
+  <path class="line" stroke="#FFA6CD" d="M974 495 L974 531" marker-end="url(#rose-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:3.55s" d="M974 495 L974 531"/>
+  <path class="line" stroke="#FFC276" d="M974 608 L974 630" marker-end="url(#amber-tip)"/>
+  <path class="line" stroke="#FFC276" d="M868 671 L859 671 Q850 671 850 662 L850 421 Q850 411 860 411 L898 411 Q908 411 908 401 L908 390" marker-end="url(#amber-tip)"/>
+  <path class="line" stroke="#81DDFF" d="M1071 570 L1110 570 Q1120 570 1120 560 L1120 367 Q1120 357 1130 357 L1154 357" marker-end="url(#ice-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:4s" d="M1071 570 L1110 570 Q1120 570 1120 560 L1120 367 Q1120 357 1130 357 L1154 357"/>
+  <path class="line" stroke="#81DDFF" d="M1239 404 L1239 443" marker-end="url(#ice-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:4.4s" d="M1239 404 L1239 443"/>
+  <path class="line" stroke="#81DDFF" d="M1239 525 L1239 581" marker-end="url(#ice-tip)"/>
+  <path class="beam" pathLength="100" style="animation-delay:4.9s" d="M1239 525 L1239 581"/>
+
+  <!-- Steps -->
+  <g><text x="290" y="267" class="section" text-anchor="start" style="fill:#99BDFF">2B   General Chat</text><text x="761" y="266" class="head" text-anchor="end">Knowledge and coding</text></g>
+  <g><g class="icon" color="#81DDFF" transform="translate(125 203) scale(0.93)">
+        <path class="tint" d="M-33 21V-14Q-33-24-22-24H12Q22-24 22-14V5Q22 15 12 15H-18L-32 26Z"/>
+        <path d="M-20-11H7M-20 1H-5"/>
+        <path class="cut" d="M1 17h17l12 10V15q5-2 5-8V-4Q35-12 26-12H22V7Q22 17 11 17Z"/>
+      </g><text x="125" y="257" class="head" text-anchor="middle" data-width="190">Chainlit or CLI</text><text x="125" y="281" class="sub" text-anchor="middle" data-width="190">Ask a question</text><text x="125" y="303" class="sub" text-anchor="middle" data-width="190">or upload a file</text></g>
+  <g>
+    <rect x="38" y="398" width="174" height="88" rx="12" fill="#0A162D" stroke="#81DDFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="125" y="426" class="head" text-anchor="middle" data-width="163">Django API</text><text x="125" y="450" class="sub" text-anchor="middle" data-width="163">Verify user and</text><text x="125" y="472" class="sub" text-anchor="middle" data-width="163">conversation</text>
+  </g>
+  <g>
+    <path d="M33 614 L125 560 217 614 125 668Z" fill="#0A162D" stroke="#81DDFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="125" y="621" class="decide" text-anchor="middle" data-width="173">Which route?</text>
+  </g>
+  <g><text x="125" y="704" class="kicker" text-anchor="middle" style="fill:#81DDFF">FILE QUESTION</text><text x="125" y="733" class="head" text-anchor="middle">“Where does the</text><text x="125" y="758" class="head" text-anchor="middle">stargazing</text><text x="125" y="783" class="head" text-anchor="middle">group meet?”</text></g>
+  <g><text x="302" y="145" class="section" text-anchor="start" style="fill:#FFC276">2A   Direct action</text><text x="302" y="173" class="sub" text-anchor="start">No model call</text></g>
+  <g>
+    <rect x="490" y="112" width="216" height="76" rx="12" fill="#2B1B28" stroke="#FFC276" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="598" y="145.5" class="head" text-anchor="middle" data-width="205">Explicit request</text><text x="598" y="169.5" class="sub" text-anchor="middle" data-width="205">Math or profile field</text>
+  </g>
+  <g>
+    <rect x="763.5" y="112" width="221" height="76" rx="12" fill="#2B1B28" stroke="#FFC276" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="874" y="145.5" class="head" text-anchor="middle" data-width="210">Check access</text><text x="874" y="169.5" class="sub" text-anchor="middle" data-width="210">Validate inputs</text>
+  </g>
+  <g>
+    <rect x="1044" y="112" width="276" height="76" rx="38" fill="#2B1B28" stroke="#FFC276" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="1182" y="145.5" class="head" text-anchor="middle" data-width="265">Run locally</text><text x="1182" y="169.5" class="sub" text-anchor="middle" data-width="265">Return a value or refusal</text>
+  </g>
+  <g>
+    <path d="M287.5 360V444a77.5 10 0 0 0 155 0V360" fill="#092630" stroke="#65E8CC" stroke-opacity=".74" stroke-width="1.6"/><ellipse cx="365" cy="360" rx="77.5" ry="10" fill="#092630" stroke="#65E8CC" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="365" y="395" class="head" text-anchor="middle" data-width="144">Core</text><text x="365" y="419" class="sub" text-anchor="middle" data-width="144">Persona and</text><text x="365" y="441" class="sub" text-anchor="middle" data-width="144">preferences</text>
+  </g>
+  <g>
+    <path d="M452.5 360V444a74.5 10 0 0 0 149 0V360" fill="#092630" stroke="#65E8CC" stroke-opacity=".74" stroke-width="1.6"/><ellipse cx="527" cy="360" rx="74.5" ry="10" fill="#092630" stroke="#65E8CC" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="527" y="395" class="head" text-anchor="middle" data-width="138">Recall</text><text x="527" y="419" class="sub" text-anchor="middle" data-width="138">Turns and</text><text x="527" y="441" class="sub" text-anchor="middle" data-width="138">summaries</text>
+  </g>
+  <g>
+    <path d="M611 360V444a77 10 0 0 0 154 0V360" fill="#092630" stroke="#65E8CC" stroke-opacity=".74" stroke-width="1.6"/><ellipse cx="688" cy="360" rx="77" ry="10" fill="#092630" stroke="#65E8CC" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="688" y="395" class="head" text-anchor="middle" data-width="143">Archival</text><text x="688" y="419" class="sub" text-anchor="middle" data-width="143">Notes and</text><text x="688" y="441" class="sub" text-anchor="middle" data-width="143">file versions</text>
+  </g>
+  <g>
+    <rect x="287" y="547" width="218" height="70" rx="12" fill="#181837" stroke="#C5AEFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="396" y="577.5" class="head" text-anchor="middle" data-width="207">File question</text><text x="396" y="601.5" class="sub" text-anchor="middle" data-width="207">LangChain retriever</text>
+  </g>
+  <g>
+    <path d="M532.5 547H746.5L763.5 564V617H532.5Z M746.5 547v17h17" fill="#181837" stroke="#C5AEFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="648" y="577.5" class="head" text-anchor="middle" data-width="220">Upload</text><text x="648" y="601.5" class="sub" text-anchor="middle" data-width="220">Parse and split</text>
+  </g>
+  <g>
+    <rect x="287" y="651" width="218" height="62" rx="12" fill="#181837" stroke="#C5AEFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="396" y="677.5" class="head" text-anchor="middle" data-width="207">MiniLM</text><text x="396" y="701.5" class="sub" text-anchor="middle" data-width="207">384 dimensions</text>
+  </g>
+  <g>
+    <path d="M538 649.5V704.5a112 10 0 0 0 224 0V649.5" fill="#181837" stroke="#C5AEFF" stroke-opacity=".74" stroke-width="1.6"/><ellipse cx="650" cy="649.5" rx="112" ry="10" fill="#181837" stroke="#C5AEFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="650" y="681.5" class="head" text-anchor="middle" data-width="213">ChromaDB</text><text x="650" y="705.5" class="sub" text-anchor="middle" data-width="213">Vector index</text>
+  </g>
+  <g>
+    <path d="M544.5 776 L650 739 755.5 776 650 813Z" fill="#181837" stroke="#C5AEFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="650" y="783" class="decide" text-anchor="middle" data-width="200">Evidence?</text>
+  </g>
+  <g><g class="icon" color="#C5AEFF" transform="translate(879 799) scale(0.69)">
+        <path class="tint" d="M-27-23Q-27-31-20-31H5L18-18V-5M-27-23V18Q-27 26-19 26H-7M5-31V-18H18"/>
+        <path d="M-16-10H1M-16 1H-9"/>
+        <circle class="cut" cx="12" cy="10" r="15"/><path d="M23 21L34 32" stroke-width="5"/>
+      </g><text x="922" y="793" class="head" text-anchor="start">No matching passage</text><text x="922" y="819" class="sub" text-anchor="start">Explain the gap and skip the model.</text></g>
+  <g><text x="397" y="781" class="sub" text-anchor="middle">Only active files</text><text x="397" y="804" class="sub" text-anchor="middle">from this chat</text></g>
+  <g>
+    <rect x="869" y="289" width="210" height="100" rx="12" fill="#28152F" stroke="#FFA6CD" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="974" y="323" class="head" text-anchor="middle" data-width="199">Build the prompt</text><text x="974" y="347" class="sub" text-anchor="middle" data-width="199">Fit chat, memory and</text><text x="974" y="369" class="sub" text-anchor="middle" data-width="199">evidence in context</text>
+  </g>
+  <g>
+    <rect x="869" y="425" width="210" height="68" rx="12" fill="#28152F" stroke="#FFA6CD" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="974" y="454.5" class="head" text-anchor="middle" data-width="199">Ollama</text><text x="974" y="478.5" class="sub" text-anchor="middle" data-width="199">Hermes 3 · 8B</text>
+  </g>
+  <g>
+    <path d="M876.5 570 L974 533 1071.5 570 974 607Z" fill="#28152F" stroke="#FFA6CD" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="974" y="577" class="decide" text-anchor="middle" data-width="184">Tool call?</text>
+  </g>
+  <g>
+    <rect x="869" y="630" width="210" height="82" rx="12" fill="#2B1B28" stroke="#FFC276" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="974" y="655" class="head" text-anchor="middle" data-width="199">Tool permissions</text><text x="974" y="679" class="sub" text-anchor="middle" data-width="199">Inputs and call limit</text><text x="974" y="701" class="sub" text-anchor="middle" data-width="199">Return result or denial</text>
+  </g>
+  <g>
+    <rect x="1158" y="312" width="162" height="90" rx="12" fill="#0A162D" stroke="#81DDFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="1239" y="341" class="head" text-anchor="middle" data-width="151">Final checks</text><text x="1239" y="365" class="sub" text-anchor="middle" data-width="151">Scope and</text><text x="1239" y="387" class="sub" text-anchor="middle" data-width="151">citations</text>
+  </g>
+  <g>
+    <rect x="1158" y="445" width="162" height="78" rx="12" fill="#0A162D" stroke="#81DDFF" stroke-opacity=".74" stroke-width="1.6"/>
+    <text x="1239" y="479.5" class="head" text-anchor="middle" data-width="151">Save turn</text><text x="1239" y="503.5" class="sub" text-anchor="middle" data-width="151">When eligible</text>
+  </g>
+  <g>
+    <rect x="1158" y="583" width="162" height="124" rx="12" fill="#092630" stroke="#65E8CC" stroke-opacity=".74" stroke-width="1.6"/><g class="icon" color="#65E8CC" transform="translate(1239 611) scale(0.57)">
+        <path class="tint" d="M-31 26V-16Q-31-26-20-26H15Q25-26 25-16V-7M-31 26L-17 15H-6"/>
+        <path d="M-18-12H10M-18 0H-6"/>
+        <circle class="cut" cx="16" cy="13" r="16"/><path d="M9 13l5 5 9-10" stroke-width="3.8"/>
+      </g>
+    <text x="1239" y="653" class="head" text-anchor="middle" data-width="151">Show reply</text><text x="1239" y="677" class="sub" text-anchor="middle" data-width="151">East gate</text><text x="1239" y="699" class="sub" text-anchor="middle" data-width="151">at 7:30 pm</text>
+  </g>
+
+  <!-- Decisions -->
+  <g><rect x="54" y="507" width="142" height="26" rx="13" fill="#0A162F" stroke="#81DDFF" stroke-opacity=".75"/><text x="125" y="526" class="note" text-anchor="middle" style="fill:#81DDFF" data-width="136">MemoryAgent</text></g>
+  <g><rect x="790" y="564" width="42" height="26" rx="13" fill="#0A162F" stroke="#C5AEFF" stroke-opacity=".75"/><text x="811" y="583" class="note" text-anchor="middle" style="fill:#C5AEFF" data-width="36">Yes</text></g>
+  <g><rect x="790" y="816" width="38" height="26" rx="13" fill="#0A162F" stroke="#C5AEFF" stroke-opacity=".75"/><text x="809" y="835" class="note" text-anchor="middle" style="fill:#C5AEFF" data-width="32">No</text></g>
+  <g><rect x="985" y="605" width="42" height="26" rx="13" fill="#0A162F" stroke="#FFC276" stroke-opacity=".75"/><text x="1006" y="624" class="note" text-anchor="middle" style="fill:#FFC276" data-width="36">Yes</text></g>
+  <g><rect x="1101" y="441" width="38" height="26" rx="13" fill="#0A162F" stroke="#81DDFF" stroke-opacity=".75"/><text x="1120" y="460" class="note" text-anchor="middle" style="fill:#81DDFF" data-width="32">No</text></g>
+</svg>

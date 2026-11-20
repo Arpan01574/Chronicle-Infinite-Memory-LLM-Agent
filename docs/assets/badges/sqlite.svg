@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="24" role="img" aria-label="SQLite Memory">
+  <title>SQLite Memory</title>
+  <clipPath id="edge"><rect width="124" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#edge)">
+    <rect width="124" height="24" fill="#1e2d45"/>
+    <rect x="58" width="66" height="24" fill="#315c92"/>
+  </g>
+  <g font-family="Verdana, Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">
+    <text x="29" y="16">SQLite</text>
+    <text x="91" y="16">Memory</text>
+  </g>
+</svg>

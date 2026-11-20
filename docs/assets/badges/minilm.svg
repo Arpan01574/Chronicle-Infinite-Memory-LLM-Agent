@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="24" role="img" aria-label="Embeddings all-MiniLM-L6-v2">
+  <title>Embeddings all-MiniLM-L6-v2</title>
+  <clipPath id="edge"><rect width="214" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#edge)">
+    <rect width="214" height="24" fill="#1e2d45"/>
+    <rect x="92" width="122" height="24" fill="#156563"/>
+  </g>
+  <g font-family="Verdana, Arial, sans-serif" font-size="12" fill="white" text-anchor="middle">
+    <text x="46" y="16">Embeddings</text>
+    <text x="153" y="16">all-MiniLM-L6-v2</text>
+  </g>
+</svg>

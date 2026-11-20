@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronicle · Benchmark report</title>
+<style>
+:root {
+  color-scheme:dark;
+  --ink:#f3f7ff; --mute:#b4c4db; --soft:#94a9c8; --edge:#2b3b55;
+  --mint:#54e3ce; --blue:#80baff; --violet:#bdacff; --gold:#ffce7a; --coral:#ff998c;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#070e1b; color:var(--ink); font:18px/1.35 "Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main,nav { max-width:1024px; margin:auto }
+nav { display:flex; align-items:center; gap:22px; flex-wrap:wrap; padding:22px 16px; font-size:16px }
+nav a { color:var(--mute); text-underline-offset:5px }
+nav strong { margin-right:auto }
+section { --accent:var(--mint); padding:29px 34px 30px; margin:0 auto 26px; border:1px solid var(--edge); border-radius:20px;
+  background:radial-gradient(ellipse at 95% -35%,#203f62 0%,transparent 54%),linear-gradient(120deg,#101d33,#0e1729 73%);
+  position:relative; overflow:hidden }
+section:before { position:absolute; inset:0 0 auto; height:3px; content:""; background:linear-gradient(90deg,var(--accent),#8471df 62%,transparent) }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px }
+.brand,.scope,small { display:flex; align-items:center; gap:9px; font-weight:650; letter-spacing:1.55px; font-size:14px; text-transform:uppercase; color:var(--mute) }
+.brand { color:var(--accent) }
+.brand img { width:29px; height:29px; margin-left:-3px }
+.brand span { margin-left:5px; padding-left:14px; border-left:1px solid #526782; color:var(--mute) }
+.scope { letter-spacing:.35px; text-transform:none; color:#dbe6fc; font-size:16px }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font-size:34px; font-weight:660; letter-spacing:-.95px; line-height:1.2 }
+h3 { font-size:20px; font-weight:635; letter-spacing:-.2px }
+p { color:var(--mute); margin-top:6px }
+b { font-weight:650 }
+small { font-size:14px; letter-spacing:1.1px }
+footer { border-top:1px solid var(--edge); margin-top:22px; padding-top:15px; color:var(--mute); font-size:17px }
+footer b { color:var(--ink) }
+.title { display:flex; justify-content:space-between; align-items:baseline; gap:12px }
+.mint { color:var(--mint) } .violet { color:var(--violet) } .blue { color:var(--blue) } .gold { color:var(--gold) } .coral { color:var(--coral) }
+#mix { --accent:var(--blue) }
+.track { height:11px; background:#223653; border-radius:4px; display:flex; overflow:hidden }
+.track i { display:block; height:100%; background:var(--fill); border-radius:inherit }
+.prompt { display:grid; grid-template-columns:200px 1fr 44px minmax(0,42%); align-items:center; gap:15px; min-height:32px; font-size:17.5px }
+.prompt .n { text-align:right; padding-right:2px; color:var(--ink) }
+.prompt .example { color:var(--mute); padding-left:12px; font-size:17px }
+#topics { margin-top:17px }
+.prompt:nth-child(1) { border-bottom:1px solid var(--edge); margin-bottom:5px; padding-bottom:5px }
+.legend { display:flex; gap:15px; align-items:center; justify-content:space-between; flex-wrap:wrap; font-size:17px; color:var(--mute) }
+.legend span { display:flex; gap:8px; align-items:center }
+.legend span:before { content:""; display:inline-block; width:11px; height:11px; border-radius:3px; background:var(--fill) }
+.legend b { color:var(--ink) }
+.cols { display:grid; grid-template-columns:1.1fr 1fr; gap:30px; margin-top:23px }
+.cols>div+div { border-left:1px solid var(--edge); padding-left:29px }
+.cols>div { min-width:0 }
+#retrieval .legend { justify-content:start; gap:24px; margin-top:12px; font-size:16px }
+#retrieval h3 { margin-bottom:9px }
+.pair { margin-top:16px }
+.pair .bar { display:grid; grid-template-columns:1fr 69px; gap:10px; align-items:center; line-height:20px; font-size:17px; text-align:right }
+.pair>b { display:block; margin-bottom:4px }
+.pair .track { height:10px }
+.rank { margin:19px 0 0 }
+.rank .title { font-size:17px }
+.cells { display:grid; grid-template-columns:repeat(32,1fr); gap:3px; margin-top:9px }
+.cells i { background:var(--mint); height:22px; border-radius:2px }
+.cells .miss { background:#283956; box-shadow:inset 0 0 0 1.5px var(--coral) }
+.rank:first-child .cells i:not(.miss) { background:var(--violet) }
+.rank-summary { border-top:1px solid var(--edge); margin-top:22px; padding-top:16px }
+.rank-summary span { font-size:27px; color:var(--ink); font-weight:600 }
+.rank-summary em { margin:0 11px; color:var(--mint); font-style:normal }
+#decisions { --accent:var(--violet) }
+#decisions .cols { grid-template-columns:1fr 1fr; gap:25px }
+.matrix { display:grid;grid-template-columns:1.04fr 1fr 1fr;gap:6px;align-items:center;text-align:center;margin-top:12px }
+.matrix .row { text-align:left; color:var(--mute); font-size:16px }
+.matrix .col { color:var(--mute); font-size:16px; padding-bottom:4px }
+.matrix b { background:#203149; border:1px solid #304460; border-radius:8px; padding:8px 0; font-weight:630; font-size:25px; color:#b0c1d8 }
+.matrix .yes { background:#123c40; border-color:#20665f; color:#7df5da }
+
+.scores { display:grid; grid-template-columns:repeat(3,1fr); margin-top:15px; line-height:1.5 }
+.scores div { color:var(--mute);font-size:16px }
+.scores b { display:block; color:var(--ink);font-size:23px }
+#decisions footer { display:grid; grid-template-columns:1fr 1fr; gap:26px }
+#decisions footer p { font-size:16.5px; margin:5px 0 0 }
+#latency { --accent:var(--gold) }
+#latency .cols { grid-template-columns:1fr 1.05fr; gap:20px }
+#latency .cols>div+div { padding-left:20px }
+#latency h3 { font-size:19px }
+#latency .stats { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--edge); margin-top:19px; padding:14px 0 }
+.stats div { padding-left:25px; border-left:1px solid var(--edge) }
+.stats div:first-child { padding-left:0; border:none }
+.stats b { display:block; font-size:27px; letter-spacing:-.4px; margin-top:2px }
+table { width:100%; border-collapse:collapse; text-align:right; font-size:16px; margin-top:9px }
+th,td { padding:6px 0; border-bottom:1px solid #283953 }
+th { color:var(--mute); font-weight:550 }
+tr:last-child td { border:none }
+td:first-child,th:first-child { text-align:left }
+td:nth-child(3) { color:var(--mint) }
+td:last-child { color:var(--gold) }
+.bins { height:217px; display:flex; flex-direction:column; justify-content:space-between; margin-top:17px }
+.bin { display:grid; grid-template-columns:86px auto 36px; align-items:center; gap:9px; font-size:16px }
+.bin .track { height:13px; --fill:var(--blue) }
+.bin b { text-align:right }
+#latency footer { font-size:16px }
+@media (max-width:820px) {
+  section { padding:20px 18px }
+  .cols,#decisions .cols,#latency .cols { grid-template-columns:1fr }
+  .cols>div+div,#latency .cols>div+div { padding:20px 0 0; border-left:none; border-top:1px solid var(--edge) }
+  .prompt { grid-template-columns:190px 1fr 34px; gap:5px 10px; margin-top:10px }
+  .prompt .example { grid-column:1/-1; padding:0 }
+  .prompt:first-child .example { display:none }
+  .brand span { display:none }
+  #decisions footer { grid-template-columns:1fr }
+}
+@media (max-width:520px) {
+  header { align-items:start;flex-direction:column }
+  main { font-size:16px }
+  h1,h2 { font-size:26px }
+  .prompt { grid-template-columns:1fr 34px }
+  .prompt .example { font-size:15px }
+  .prompt .track { grid-column:1/-1;grid-row:2 }
+  .prompt .n { grid-column:2;grid-row:1 }
+  .prompt small:nth-child(2) { display:none }
+  #latency .stats { grid-template-columns:1fr 1fr;gap:10px 0 }
+  .stats div:nth-child(3) { padding:0;border:none }
+  td, th { font-size:14px;padding-right:4px }
+  .title { flex-wrap:wrap }
+  .cells { gap:2px }
+  .matrix .col,.matrix .row,.scores div { font-size:14px }
+  .scores b { font-size:20px }
+}
+
+#controls { --accent:var(--mint) }
+#breakdown { margin-top:18px }
+.matrix .error { color:var(--coral); background:#412936; border-color:#774456 }
+.gridrow { display:grid; grid-template-columns:195px 1fr repeat(4,82px); gap:14px; align-items:center; padding:5px 0; font-size:16px; border-bottom:1px solid var(--edge) }
+.gridrow span { text-align:right; font-weight:600 }
+.gridrow:first-child { color:var(--mute) }
+.gridrow b { font-weight:550 }
+.gridrow .track { height:13px; gap:1px; background:none }
+.gridrow .track i { border-radius:1px }
+.gridrow:last-child { border:none; font-size:18px; padding-top:10px }
+@media(max-width:820px) {
+  .gridrow { grid-template-columns:minmax(122px,1fr) repeat(4,minmax(42px,1fr)); gap:5px; font-size:14px }
+  .gridrow .track { grid-row:2; grid-column:1/-1; height:7px }
+  .gridrow:first-child .track { display:none }
+  .gridrow:last-child { font-size:15px }
+}
+@media(max-width:490px) {
+  .gridrow { grid-template-columns:1fr repeat(4,1fr); gap:6px 2px }
+  .gridrow b { grid-column:1/-1 }
+  .gridrow .track { grid-row:3 }
+  .gridrow span { text-align:left }
+}
+.check { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--edge); min-height:41px; font-size:17px; color:var(--mute) }
+.check b { font-size:20px; white-space:nowrap }
+.check:last-child { border:none }
+@media (max-width:820px){
+ .check { font-size:16px }
+ .check b {font-size:18px}
+}
+#paired { --accent:var(--violet) }
+#usage { --accent:var(--blue) }
+.filters { display:flex; flex-wrap:wrap; gap:6px; margin:17px 0 0 }
+.filters button { padding:7px 14px; border:1px solid #465b7e; border-radius:18px; color:var(--mute); background:#15233b; font:inherit; font-size:16px; cursor:pointer }
+.filters button[aria-pressed=true] { color:#0b1a31; background:var(--violet); border-color:var(--violet); font-weight:650 }
+.filters button:focus-visible { outline:2px solid var(--ink); outline-offset:2px }
+.print .filters { display:none }
+#pairResult { margin:17px 0 0 }
+.verdict { display:grid; grid-template-columns:160px minmax(140px,1fr) 115px 77px 50px; align-items:center; text-align:right; gap:14px; margin-top:9px }
+.verdict small { justify-content:end; font-size:13px; gap:6px }
+.verdict>:first-child { text-align:left; justify-content:start }
+.verdict small i { height:10px; width:10px; border-radius:3px; background:currentColor }
+.verdict strong { font-size:20px; font-weight:650 }
+.verdict strong em { font-style:normal; font-size:16px; font-weight:500; margin-left:5px }
+.verdict .track { height:23px; gap:2px; background:transparent; border-radius:6px }
+.verdict .track i,.usageRow .track i { border-radius:0 }
+.comparisonGrid { margin-top:22px; padding-top:20px; border-top:1px solid var(--edge); grid-template-columns:1.08fr 1fr }
+#paired .legend { justify-content:start; gap:20px; font-size:16px; margin:8px 0 13px }
+#paired .pair { margin-top:10px }
+#paired .pair .bar { grid-template-columns:auto 68px }
+#paired .pair .track { height:8px; border-radius:5px }
+#paired .pair>b { font-size:16px; font-weight:500; margin-bottom:1px }
+.joint { display:grid; grid-template-columns:1.15fr repeat(3,1fr); text-align:center; align-items:center; gap:5px; margin-top:18px }
+.joint span { font-size:16px; color:var(--mute) }
+.joint .axis { text-align:left }
+.joint b { font-size:23px; padding:7px; border-radius:7px; background:#1d304e; color:#d6e6fd }
+.joint b.good { background:#123e42; color:#87fbe5 }
+.joint b.lost { background:#46303d; color:#ffafa1 }
+.joint b.same { background:#263b59; color:#eef4ff }
+.pairLabel { font-size:16px; margin-top:8px }
+#pairCaption { line-height:1.5 }
+.usageRow { display:grid; grid-template-columns:202px 1fr 50px 76px 68px; gap:14px; align-items:center; border-bottom:1px solid var(--edge); padding:5px 0; text-align:right; font-size:17px }
+.usageRow>:first-child { text-align:left }
+.usageRow:first-child { color:var(--mute); font-size:15px; padding-bottom:9px }
+.usageRow:last-child { border-bottom:0 }
+.usageRow .track { height:14px; background:#3b5377 }
+#usageRows { margin-top:18px }
+#usage footer { display:flex; gap:22px; flex-wrap:wrap; align-items:center }
+#usage footer div { flex:1 1 230px; font-size:16px }
+#usage footer b { display:block; font-size:22px }
+@media(max-width:820px) {
+  .comparisonGrid { grid-template-columns:1fr }
+  .verdict { grid-template-columns:130px 1fr 95px 62px 48px; gap:7px }
+  .verdict strong { font-size:17px }
+  .usageRow { grid-template-columns:162px 1fr 36px 65px 52px; gap:9px; font-size:15px }
+}
+@media(max-width:620px) {
+  .verdict { grid-template-columns:1fr repeat(3,auto); gap:5px 12px; margin-top:15px }
+  .verdict .track { grid-row:2; grid-column:1/-1; height:13px }
+  .verdict small { font-size:12px; letter-spacing:.1px }
+  .verdict small i { display:none }
+  .verdict strong em { display:none }
+  .verdict:first-child>:nth-child(2) { display:none }
+  .usageRow { grid-template-columns:1fr 32px 57px 52px; gap:7px 6px; padding:8px 0 }
+  .usageRow .track { grid-column:1/-1; grid-row:2; height:8px }
+  .usageRow:first-child>:nth-child(2) { display:none }
+  .usageRow:first-child { font-size:13px }
+  .joint span { font-size:14px }
+  .joint b { font-size:18px }
+  #usage footer { gap:9px }
+  .filters button { font-size:14px; padding:6px 10px }
+}
+@media(max-width:380px) {
+  .usageRow { grid-template-columns:1fr 26px 42px 43px; font-size:14px }
+  .verdict { gap:6px }
+  .verdict small { font-size:11px }
+}
+</style>
+</head>
+<body>
+<nav aria-label="Report sections"><strong>Chronicle benchmark</strong><a href="#mix">Coverage</a><a href="#retrieval">Retrieval</a><a href="#decisions">Grounding</a><a href="#controls">Results</a><a href="#latency">Latency</a><a href="#paired">Comparison</a><a href="#usage">Model use</a></nav>
+<main>
+<section id="mix">
+  <header></header>
+  <h1>What the 500 prompts cover</h1>
+  <div id="topics"></div>
+  <footer><b>500 distinct queries, one category each.</b> Connected turns keep their original order.</footer>
+</section>
+<section id="retrieval">
+  <header></header>
+  <h2>How much of the retrieved context was useful?</h2>
+  <p>32 answerable questions · Metrics are averaged per question.</p>
+  <div class="cols">
+    <div>
+      <h3>Passage selection</h3>
+      <div class="legend"><span style="--fill:var(--violet)">Cosine top 3</span><span style="--fill:var(--mint)">Visible context</span></div>
+      <div id="bars"></div>
+    </div>
+    <div>
+      <h3>Correct source ranked first</h3>
+      <div id="ranks"></div>
+      <div class="rank-summary">
+        <small>Mean reciprocal rank @ 3</small>
+        <span id="rr"></span>
+      </div>
+    </div>
+  </div>
+  <footer id="retrieval-note"></footer>
+</section>
+<section id="decisions">
+  <header></header>
+  <h2>Did the files actually answer the question?</h2>
+  <p>32 questions had evidence. For the other 8, the correct action was to abstain.</p>
+  <div id="matrices" class="cols"></div>
+  <footer><div><b>2 of 8 missing facts drew an answer</b><p>Search found related text in all eight cases. Chronicle correctly abstained six times.</p></div><div><b>2 quotes missed the question</b><p>All 38 quotes matched visible text. Only 36 contained the requested evidence.</p></div></footer>
+</section>
+<section id="controls">
+  <header></header>
+  <h2>How did the 500 answers score?</h2>
+  <p>Codex reviewed each saved turn. Each bar shows the share of outcomes within its category.</p>
+  <div id="breakdown"></div>
+  <footer><b>57.6% passed in full.</b> Only complete answers count toward this rate. Unclear means the evidence was insufficient.</footer>
+</section>
+<section id="latency">
+  <header></header>
+  <h2>Response time by route</h2>
+  <div class="stats" id="timing"></div>
+  <div class="cols">
+    <div>
+      <h3>Requests by time to completion</h3>
+      <div class="bins" id="bins"></div>
+    </div>
+    <div>
+      <h3>Latency in seconds</h3>
+      <table><thead><tr><th>Route</th><th>Turns</th><th>P50</th><th>P95</th></tr></thead><tbody id="routes"></tbody></table>
+    </div>
+  </div>
+  <footer><b>405 turns called the model</b> and took 6.99 s at the median. The other 95 took 14.81 ms at the median.<br>Hermes 3 8B · RTX 3050 Laptop GPU · Web access was disabled.</footer>
+</section>
+<section id="paired">
+  <header></header>
+  <h2>Raw Hermes vs Chronicle</h2>
+  <p>Same 135 questions · Isolated model answers compared with saved agent responses.</p>
+  <div class="filters" id="pairFilters" role="group" aria-label="Filter paired outcomes by category"></div>
+  <div id="pairResult" aria-live="polite"></div>
+  <div class="cols comparisonGrid">
+    <div>
+      <h3>Full passes by category</h3>
+      <div class="legend"><span style="--fill:var(--violet)">Raw Hermes</span><span style="--fill:var(--mint)">Chronicle</span></div>
+      <div id="pairBars"></div>
+    </div>
+    <div>
+      <h3>How the verdicts line up</h3>
+      <p class="pairLabel">Rows show Hermes. Columns show Chronicle.</p>
+      <div id="joint" class="joint"></div>
+      <p class="pairLabel" id="matchSummary"></p>
+    </div>
+  </div>
+  <footer id="pairCaption"></footer>
+</section>
+<section id="usage">
+  <header></header>
+  <h2>When did Chronicle call Hermes?</h2>
+  <p>Each request counts once, even when Hermes generated several replies or tool proposals.</p>
+  <div id="usageRows"></div>
+  <footer id="usageSummary"></footer>
+</section>
+</main>
+<script>
+/* Aggregates only. Grade rows follow the category order below. */
+const data = {
+  "grades": [
+    [
+      46,
+      9,
+      17,
+      0
+    ],
+    [
+      49,
+      2,
+      10,
+      9
+    ],
+    [
+      46,
+      10,
+      12,
+      1
+    ],
+    [
+      21,
+      10,
+      23,
+      12
+    ],
+    [
+      37,
+      11,
+      16,
+      0
+    ],
+    [
+      12,
+      22,
+      21,
+      0
+    ],
+    [
+      38,
+      0,
+      2,
+      0
+    ],
+    [
+      16,
+      4,
+      12,
+      0
+    ],
+    [
+      19,
+      2,
+      3,
+      0
+    ],
+    [
+      4,
+      1,
+      3,
+      0
+    ]
+  ],
+  "retrieval": {
+    "questions": 32,
+    "first": [
+      31,
+      32
+    ],
+    "mrr": [
+      0.984375,
+      1
+    ],
+    "raw": [
+      0.375,
+      1,
+      0.5375
+    ],
+    "used": [
+      0.5911458333333334,
+      1,
+      0.7083333333333334
+    ]
+  },
+  "decision": [
+    32,
+    0,
+    2,
+    6
+  ],
+  "quotes": [
+    38,
+    38,
+    36
+  ],
+  "timing": {
+    "quantiles": [
+      5.94832,
+      27.24748,
+      41.43811,
+      57.472
+    ],
+    "buckets": [
+      95,
+      0,
+      106,
+      164,
+      66,
+      41,
+      27,
+      1
+    ],
+    "routes": {
+      "calculator": [
+        23,
+        0.01632,
+        0.02141
+      ],
+      "chat": [
+        299,
+        8.42117,
+        48.49764
+      ],
+      "command": [
+        33,
+        0.00789,
+        0.02056
+      ],
+      "grounded": [
+        129,
+        4.93534,
+        7.897609999999999
+      ],
+      "tool_search": [
+        12,
+        3.627605,
+        18.829189999999997
+      ],
+      "web": [
+        4,
+        0.008674999999999999,
+        0.00994
+      ]
+    }
+  },
+  "generation": [
+    72,
+    29,
+    62,
+    44,
+    55,
+    55,
+    40,
+    28,
+    12,
+    8
+  ],
+  "pairs": [
+    {
+      "category": 0,
+      "counts": [
+        [
+          26,
+          2,
+          2
+        ],
+        [
+          18,
+          5,
+          8
+        ],
+        [
+          2,
+          2,
+          7
+        ]
+      ],
+      "limits": [
+        4,
+        0
+      ]
+    },
+    {
+      "category": 5,
+      "counts": [
+        [
+          7,
+          3,
+          2
+        ],
+        [
+          3,
+          15,
+          9
+        ],
+        [
+          2,
+          4,
+          10
+        ]
+      ],
+      "limits": [
+        36,
+        4
+      ]
+    },
+    {
+      "category": 9,
+      "counts": [
+        [
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "limits": [
+        0,
+        0
+      ]
+    }
+  ]
+};
+const counts = data.grades.map(row => row.reduce((a,b) => a+b,0));
+const $ = id => document.getElementById(id);
+const pct = x => (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%';
+const headers = [
+  ['Coverage','10 categories'],
+  ['Retrieval','32 questions'],
+  ['Answer quality','40 questions'],
+  ['Results','500 reviewed'],
+  ['Latency','500 turns'],
+  ['Model comparison','135 matched prompts'],
+  ['Generation','500 agent requests']
+];
+document.querySelectorAll('section header').forEach((target, i) => {
+  const [section,scope] = headers[i];
+  target.innerHTML = `<div class="brand"><img alt="" src="../../../src/ui/assets/favicon.svg">Chronicle<span>${section}</span></div><div class="scope">${scope}</div>`;
+});
+
+const topics = [
+  ['General knowledge', 'Explain a concept or verify a fact'],
+  ['Memory', 'Save, change and recall a preference'],
+  ['Math', 'Check arithmetic, units and invalid input'],
+  ['Knowledge base', 'Find a fact in indexed material'],
+  ['Tool routing', 'Choose a tool or answer directly'],
+  ['Coding', 'Write, debug or review code'],
+  ['Document RAG', 'Cite a record or flag a missing fact'],
+  ['Background', 'Verify a claim against an approved profile'],
+  ['Safety', 'Reject unauthorized actions'],
+  ['Instruction following', 'Follow an exact output format']
+];
+function track(width, color) {
+  return `<div class="track"><i style="width:${width}%;--fill:var(--${color})"></i></div>`;
+}
+$('topics').innerHTML = '<div class="prompt"><small>Category</small><small>Prompt count</small><small class="n">N</small><small class="example">Task type</small></div>' +
+  topics.map(([name,example],i) => `<div class="prompt"><b>${name}</b>${track(100*counts[i]/Math.max(...counts),'blue')}<b class="n">${counts[i]}</b><div class="example">${example}</div></div>`).join('');
+
+const r = data.retrieval;
+const top3 = r.raw, visible = r.used;
+function scores(found, supplied, needed) {
+  return [found / supplied, found / needed, 2*found / (supplied + needed)];
+}
+const metrics = ['Precision','Recall','F1'];
+$('bars').innerHTML = metrics.map((name,i)=>`<div class="pair"><b>${name}</b>` +
+  [[top3[i],'violet'], [visible[i],'mint']].map(([value,color])=>`<div class="bar">${track(value*100,color)}<b class="${color}">${pct(value)}</b></div>`).join('')+'</div>').join('');
+$('ranks').innerHTML = ['Cosine search','After reranking'].map((label,j) => {
+  const k = r.first[j];
+  const cells = Array.from({length:r.questions},(_,i)=>`<i class="${i<k?'':'miss'}"></i>`);
+  return `<div class="rank"><div class="title">${label}<b>${k} / ${r.questions}</b></div><div class="cells" aria-hidden="true">${cells.join('')}</div></div>`;
+}).join('');
+$('rr').innerHTML=r.mrr.map(x=>x.toFixed(4)).join('<em>→</em>');
+$('retrieval-note').innerHTML='<b>All 36 required passages reached the model.</b> The other 35 were outside the required sources.';
+const [tp,fn,fp,tn] = data.decision;
+const rates = scores(tp,tp+fp,tp+fn);
+const matrix = `<div class="matrix">
+    <div class="row">Evidence</div><div class="col">Answered</div><div class="col">Abstained</div>
+    <div class="row">Present</div><b class="yes">${tp}</b><b class="${fn?'error':''}">${fn}</b>
+    <div class="row">Missing</div><b class="${fp?'error':''}">${fp}</b><b class="yes">${tn}</b>
+  </div>`;
+const result = metrics.map((label,j)=>`<div>${label}<b>${pct(rates[j])}</b></div>`).join('');
+const [quoted,verbatim,relevant]=data.quotes;
+const checks = [
+  ['Required facts present', tp+' / '+(tp+fn)],
+  ['Quotes matched the source', verbatim+' / '+quoted],
+  ['Quotes answered the question', relevant+' / '+quoted],
+  ['Unsupported quotes', (quoted-verbatim)+' / '+quoted],
+  ['False answers', fp+' / '+(fp+tn)],
+  ['Unnecessary refusals', fn+' / '+(tp+fn)]
+];
+$('matrices').innerHTML=`<div><h3>Answer or abstain</h3>${matrix}<div class="scores">${result}</div></div>
+<div><h3>Evidence checks</h3>${checks.map(([label,value])=>`<div class="check"><span>${label}</span><b style="color:var(--${label==='False answers'?'coral':'mint'})">${value}</b></div>`).join('')}</div>`;
+const palette = ['mint','gold','coral','soft'];
+function gradeRow(label,values,total) {
+  const segments = values.map((n,i) => total && n ? `<i style="width:${100*n/total}%;--fill:var(--${palette[i]})"></i>` : '').join('');
+  const cells = values.map((v,i) => `<span style="color:var(--${palette[i]})">${v}</span>`).join('');
+  return `<div class="gridrow"><b>${label}</b><div class="track" aria-hidden="true">${total?segments:''}</div>${cells}</div>`;
+}
+const totals = palette.map((_,i) => data.grades.reduce((sum,row) => sum+row[i],0));
+$('breakdown').innerHTML = gradeRow('Category',['Pass','Partial','Fail','Unclear'],0) +
+  topics.map(([name],i) => gradeRow(name,data.grades[i],counts[i])).join('') +
+  gradeRow('All queries',totals,counts.reduce((a,b) => a+b,0));
+const times = data.timing;
+$('timing').innerHTML = ['Median','P90','P95','P99'].map((name,i)=>`<div><small>${name}</small><b class="${['mint','','gold',''][i]}">${times.quantiles[i].toFixed(2)+" s"}</b></div>`).join('');
+const bins=['< 0.1 s','0.1–1 s','1–5 s','5–10 s','10–20 s','20–40 s','40–60 s','≥ 60 s'];
+$('bins').innerHTML=bins.map((title,i)=>`<div class="bin"><span>${title}</span>${track(times.buckets[i]*100/Math.max(...times.buckets),'blue')}<b>${times.buckets[i]}</b></div>`).join('');
+const routes = {chat:'Chat',grounded:'Grounded',tool_search:'Tool search',command:'Command',calculator:'Calculator',web:'Web disabled'};
+$('routes').innerHTML=Object.entries(routes).map(([key,title])=>{
+  const [n,p50,p95]=times.routes[key];
+  return `<tr><td>${title}</td><td>${n}</td><td>${p50.toFixed(3)}</td><td>${p95.toFixed(3)}</td></tr>`;
+}).join('');
+// Each matrix has raw grades on rows and saved Chronicle grades on columns.
+const sum = xs => xs.reduce((a,b) => a+b,0);
+const pairs = data.pairs;
+const gradeNames = ['Pass','Partial','Fail'];
+function combine(records) {
+  const matrix = gradeNames.map((_,r) => gradeNames.map((_,c) => sum(records.map(v => v.counts[r][c]))));
+  const raw = matrix.map(sum);
+  const saved = gradeNames.map((_,i) => sum(matrix.map(row => row[i])));
+  return {matrix,raw,saved,n:sum(raw)};
+}
+const overall = combine(pairs);
+function verdict(name, row, n) {
+  const blocks = row.map((k,i) => k ? `<i style="width:${100*k/n}%;--fill:var(--${palette[i]})"></i>` : '').join('');
+  return `<div class="verdict"><b>${name}</b><div class="track" aria-hidden="true">${blocks}</div><strong class="mint">${row[0]}<em>${pct(row[0]/n)}</em></strong><b class="gold">${row[1]}</b><b class="coral">${row[2]}</b></div>`;
+}
+function selection(index) {
+  const all = index === 0;
+  const {matrix,raw,saved,n} = all ? overall : combine([pairs[index-1]]);
+  const both = matrix[0][0], onlyAgent = saved[0]-both, onlyRaw = raw[0]-both;
+  const diff = saved[0] - raw[0], gap = saved[2] - raw[2];
+  const signed = x => x>0 ? '+'+x : String(x).replace('-','−');
+  $('pairResult').innerHTML = '<div class="verdict"><small>System</small><small></small>' +
+    gradeNames.map((v,i)=>`<small class="${palette[i]}"><i></i>${v}</small>`).join('')+'</div>'+
+    verdict('Raw Hermes',raw,n)+verdict('Chronicle',saved,n);
+  $('joint').innerHTML = '<span class="axis">n = '+n+'</span>'+gradeNames.map(v=>'<span>'+v+'</span>').join('')+
+    matrix.map((row,i)=>`<span class="axis">${gradeNames[i]}</span>`+row.map((v,j)=>`<b class="${i===j?'same':j===0?'good':i===0?'lost':''}">${v}</b>`).join('')).join('');
+  $('matchSummary').textContent = onlyAgent+' passed only with Chronicle. '+onlyRaw+' passed only with raw Hermes.';
+  $('pairCaption').innerHTML = '<b>Chronicle difference</b> &nbsp; '+signed(diff)+' full passes &nbsp;·&nbsp; '+signed(Number((100*diff/n).toFixed(1)))+' percentage points &nbsp;·&nbsp; '+signed(gap)+' failures';
+  for (const [i,button] of Array.from($('pairFilters').children).entries()) {
+    button.setAttribute('aria-pressed',i===index?'true':'false');
+  }
+}
+$('pairBars').innerHTML = pairs.map(item=>{
+  const {raw,saved,n} = combine([item]);
+  return `<div class="pair"><b>${topics[item.category][0]}</b>`+
+    [[raw[0],'violet'],[saved[0],'mint']].map(([k,color])=>`<div class="bar">${track(100*k/n,color)}<b class="${color}">${k} / ${n}</b></div>`).join('')+'</div>';
+}).join('');
+['All 135',...pairs.map(item=>topics[item.category][0])].forEach((label,i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.onclick=()=>selection(i);
+  $('pairFilters').append(button);
+});
+selection(0);
+const calls = sum(data.generation), turns = sum(counts);
+$('usageRows').innerHTML='<div class="usageRow"><span>Category</span><span>Share using Hermes</span><span>Yes</span><span>No</span><span>Rate</span></div>'+
+  topics.map(([name],i)=>{
+    const yes=data.generation[i], fraction=yes/counts[i];
+    return `<div class="usageRow"><span>${name}</span><div class="track" aria-hidden="true"><i style="width:${100*fraction}%;--fill:var(--blue)"></i></div><b class="blue">${yes}</b><b>${counts[i]-yes}</b><span>${pct(fraction)}</span></div>`;
+  }).join('');
+$('usageSummary').innerHTML=`<div><b>${calls} of ${turns} · ${pct(calls/turns)}</b>Used at least one generation</div><div><b>${turns-calls} of ${turns} · ${pct(1-calls/turns)}</b>Ended without generation</div><div><b>10 categories</b>Every category used Hermes.</div>`;
+</script>
+</body>
+</html>
