@@ -1,46 +1,67 @@
-# --- Python Basics ---
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# --- Virtual Environments ---
-venv/
+*.py[cod]
 .venv/
+.venv-local/
+venv/
 env/
-.env
-
-# --- OS Junk Files ---
+.env*
+!.env.example
+.coverage
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
-*.bat
-
-# --- IDE Settings (VS Code, Pycharm) ---
-.vscode/
-.idea/
-*.swp
-
-# --- Application Data (IMPORTANT) ---
-# Ignore the heavy vector database files
-data/chromadb/
-
-# Ignore local Chat UI database
-data/chainlit.db
 .chainlit/
-
-# Ignore user uploads and downloads
-data/uploads/
+.files/
+/data/
 user_downloads/
+uploads/
+exports/
 
-# --- Personal Memory ---
-# Prevent your personal memory/preferences from going to GitHub
-data/memory.json
-data/history.jsonl
+# Private prompts, local reports and per-run artifacts
+/src/evaluation/prompt.py
+/src/evaluation/results/
+/runs/
+/evaluations/
+evaluation-private/
+*.xlsx
+*.xls
+*.xlsm
+*.dpapi
+verification_results.json
+active-500.json
+judgments.json
+paired.json
+L[0-9][0-9][0-9].json
 
-# --- Private Evaluation Data ---
-# Prompt corpus contains personal and private prompt content
-/evals/prompt.py
+# Workspace data, credentials and temporary files
+.chronicle/
+owner.json
+runtime/backend.json
+*.db*
+*.sqlite*
+*.log
+*.tmp
+*.bak
+*.pem
+*.key
+*.part
+*.jsonl
+*.tmp.json
+credentials*.json
+secrets*.json
 
-# Keep the data folder structure, but ignore the contents above
-# (This trick allows git to track the folder 'data' but not the files inside)
-!data/.gitkeep
+# Keep published media separate from local edits.
+/docs/assets/demo/*.preview.mp4
+/docs/assets/demo/*.vtt
+/docs/assets/demo/*.wav
+/docs/assets/demo/*.srt
+/docs/assets/demo/*.webm
+
+# Local source and workspace archives
+/*.zip

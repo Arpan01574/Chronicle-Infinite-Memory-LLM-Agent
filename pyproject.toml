@@ -1,0 +1,19 @@
+[dependency-groups]
+evaluation = ["matplotlib==3.11.2"]
+dev = [
+    {include-group = "evaluation"},
+    "markdown-it-py==4.4.0",
+    "pillow==13.0.0",
+    "ruff==0.17.8",
+    "playwright==1.66.1",
+]
+# Install in a separate interpreter. The app never imports Ragas.
+ragas = ["ragas==0.4.4"]
+
+[tool.ruff]
+target-version = "py313"
+extend-exclude = ["src/evaluation/prompt.py", "src/evaluation/results", "data"]
+force-exclude = true
+
+[tool.ruff.lint]
+select = ["E9", "F"]
