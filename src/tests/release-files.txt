@@ -104,6 +104,7 @@ src/tests/__main__.py
 src/tests/browser.py
 src/tests/browser_layout.py
 src/tests/check_ollama.py
+src/tests/check_release.py
 src/tests/guard/sitecustomize.py
 src/tests/support.py
 src/tests/test_baseline.py
@@ -136,6 +137,7 @@ src/tests/test_profile.py
 src/tests/test_provenance.py
 src/tests/test_recall.py
 src/tests/test_recovery.py
+src/tests/test_release.py
 src/tests/test_retention.py
 src/tests/test_retriever.py
 src/tests/test_routing.py
@@ -152,6 +154,7 @@ samples/project-aurora.pdf
 samples/project-aurora.md
 samples/project-aurora-update.md
 # Documentation
+.github/workflows/offline.yml
 .gitignore
 .gitattributes
 README.md

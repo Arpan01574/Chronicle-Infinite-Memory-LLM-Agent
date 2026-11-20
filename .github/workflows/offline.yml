@@ -1,0 +1,65 @@
+name: Offline checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Offline checks (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      CHRONICLE_ONLINE: '0'
+      HF_HUB_OFFLINE: '1'
+      ANONYMIZED_TELEMETRY: 'False'
+      DO_NOT_TRACK: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Compare tracked files with the release inventory
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess
+
+          inventory = Path("src/tests/release-files.txt").read_text(encoding="utf-8")
+          expected = {
+              line.strip() for line in inventory.splitlines()
+              if line.strip() and not line.lstrip().startswith("#")
+          }
+          listing = subprocess.check_output(["git", "ls-files", "-z"])
+          tracked = set(listing.decode("utf-8").split("\0")) - {""}
+          if tracked != expected:
+              raise SystemExit(
+                  f"{len(tracked - expected)} unlisted and {len(expected - tracked)} missing files. "
+                  "Check the release inventory and exclude private data."
+              )
+      - run: python -m pip install "pip>=25.1"
+      - run: python -m pip install -r requirements.txt --group dev
+      - run: python -m pip check
+      - name: Check release files and replay the synthetic benchmark
+        run: python -B -m src.tests.check_release
+      - run: python -B -m ruff check --no-cache app.py src
+      - name: Run offline regression tests
+        run: python -B -m src.tests
+      - name: Check for changes in the checkout
+        if: always()
+        shell: python
+        run: |
+          import subprocess
+          changes = subprocess.check_output(["git", "status", "--porcelain", "--ignored"])
+          if changes:
+              raise SystemExit("Generated files or changes in the checkout")
