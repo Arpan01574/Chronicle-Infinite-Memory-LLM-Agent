@@ -14,6 +14,17 @@ from src.core.config import PROJECT
 
 
 class Identity(unittest.TestCase):
+    def test_temporary_store_cleanup_preserves_private_store_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp)
+            self.assertEqual(workspace, workspace.resolve(strict=True))
+            for name in ("uploads", "data", ".chainlit"):
+                (workspace / name).mkdir()
+                # POSIX cleanup emits just this basename, even with dir_fd.
+                sys.audit("open", name, None, os.O_RDONLY)
+                with self.assertRaisesRegex(AssertionError, "Private store access"):
+                    sys.audit("open", str(PROJECT / name), None, os.O_RDONLY)
+
     def test_inventory_excludes_local_state(self):
         from src.evaluation.provenance import files
 

@@ -1,6 +1,7 @@
 """Run the offline suite on an isolated reviewed source export."""
 
 import argparse
+from contextlib import chdir
 import os
 from pathlib import Path
 import shutil
@@ -48,7 +49,14 @@ def main():
         )
         parser.add_argument("--group", choices=GROUPS)
         group = parser.parse_args().group
-    with tempfile.TemporaryDirectory(prefix="chronicle-tests-") as temp:
+    # POSIX rmtree opens names such as "uploads" relative to a directory
+    # descriptor. The audit event omits that descriptor. Keep both the test
+    # process and the parent's cleanup outside either guarded project root.
+    with (
+        tempfile.TemporaryDirectory(prefix="chronicle-tests-") as work,
+        chdir(work),
+        tempfile.TemporaryDirectory(dir=Path(work).resolve(strict=True)) as temp,
+    ):
         root = Path(temp)
         copy = root / "candidate"
         export(copy, documentation=False)
@@ -63,6 +71,11 @@ def main():
         (root / "ui").mkdir()
         env = dict(
             os.environ,
+            # Windows runners can supply an 8.3 alias (RUNNER~1). Give every
+            # child a canonical temp path before tempfile caches its choice.
+            TMPDIR=str(root),
+            TEMP=str(root),
+            TMP=str(root),
             CHRONICLE_TEST_ORIGIN=str(PROJECT),
             CHAINLIT_APP_ROOT=str(root / "ui"),
             CHRONICLE_HOME=str(root / "owner"),
@@ -78,16 +91,26 @@ def main():
             MPLCONFIGDIR=str(root / "mpl"),
             PYTHONPATH=os.pathsep.join((str(copy / "src/tests/guard"), str(copy))),
         )
-        args = [
-            "unittest",
-            *(sys.argv[1:] or ["discover", "-s", "src/tests", "-t", "."]),
-        ]
+        args = ["unittest", *(sys.argv[1:] or ["discover"])]
+        if args[1] == "discover":
+            # Anchor both default and explicit discovery paths in the export.
+            paths = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+            paths.add_argument("-s", "--start-directory", default="src/tests")
+            paths.add_argument("-t", "--top-level-directory", default=".")
+            dirs, options = paths.parse_known_args(args[2:])
+            args[2:] = [
+                "-s",
+                str(copy / dirs.start_directory),
+                "-t",
+                str(copy / dirs.top_level_directory),
+                *options,
+            ]
         if group:
             args = target(group, copy)
             env["CHRONICLE_TEST_CACHED_ENCODER"] = "1" if group == "cached" else "0"
         elif not sys.argv[1:]:
             env["CHRONICLE_TEST_CACHED_ENCODER"] = "0"
-        return subprocess.call([sys.executable, "-B", "-m", *args], cwd=copy, env=env)
+        return subprocess.call([sys.executable, "-B", "-m", *args], env=env)
 
 
 if __name__ == "__main__":

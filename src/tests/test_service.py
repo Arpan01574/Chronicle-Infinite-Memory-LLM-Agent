@@ -11,7 +11,7 @@ import time
 import httpx
 import unittest
 
-from src.core.config import Settings, HOST
+from src.core.config import HOST, PROJECT, Settings
 from src.core.identity import initialize
 
 
@@ -162,7 +162,14 @@ class Services(unittest.TestCase):
         with (
             tempfile.TemporaryFile() as logs,
             subprocess.Popen(
-                [sys.executable, "-B", "app.py", "serve", "--port", str(port)],
+                [
+                    sys.executable,
+                    "-B",
+                    PROJECT / "app.py",
+                    "serve",
+                    "--port",
+                    str(port),
+                ],
                 env=self.env,
                 stdout=logs,
                 stderr=subprocess.STDOUT,
